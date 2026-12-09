@@ -23,7 +23,7 @@ export interface FhirPathSyntaxProblem {
   offset?: number;
 }
 
-// fhirpath.js 4.10.1 joins one such line per error with \n. Columns count UTF-16 code units.
+// fhirpath.js 6.0.0 joins one such line per error with \n. Columns count UTF-16 code units.
 const errorLine = /^line: (\d+); column: (\d+); message: (.*)$/m;
 
 // Lines are 1-based and only \n starts one, so \r\n works and a lone \r does not break a line.
@@ -113,7 +113,7 @@ function onOwnFunctions(call: ParseNode, parent: ParseNode | undefined): boolean
 
 // Whether a Functn is a sort call: fhirpath.js parses sort, or `sort`, as a Functn with no
 // Identifier and no ParamList, only a SortDirectionArgument child for each argument
-// (fhirpath.js:613-617). The FunctionInvocation holds the name as written and its position.
+// (fhirpath.js:641-645). The FunctionInvocation holds the name as written and its position.
 function isSort(functn: ParseNode | undefined): functn is ParseNode {
   return functn !== undefined && child(functn, 'Identifier') === undefined;
 }
@@ -171,7 +171,7 @@ export interface VariableReference {
   // False when an earlier step of its chain is a defineVariable with a computed name, which may
   // bind it.
   readonly complete: boolean;
-  // True when fhirpath.js 4.10.1 may skip evaluating it, so a failure there is not certain: it is
+  // True when fhirpath.js 6.0.0 may skip evaluating it, so a failure there is not certain: it is
   // in an iif argument after the criterion, a coalesce argument after the first, or an argument
   // evaluated once per item of the function's target, or below one of these.
   readonly conditional: boolean;
@@ -261,11 +261,11 @@ function literalString(argument: ParseNode | undefined): string | undefined {
     : undefined;
 }
 
-// The arguments fhirpath.js 4.10.1 may skip evaluating, by function: iif's after the criterion;
+// The arguments fhirpath.js 6.0.0 may skip evaluating, by function: iif's after the criterion;
 // coalesce's after the first, since it stops at the first non-empty one; and those it evaluates
 // once per item of the target, so never on an empty one: the Expr arguments of where, select,
 // exists, all and repeat, aggregate's first, and sort's selectors, skipped on a single item and
-// after the first unless there are ties (fhirpath.js:79-120,191; filtering.js:171). trace's and
+// after the first unless there are ties (fhirpath.js:84-126,206; filtering.js:177). trace's and
 // defineVariable's Expr arguments are evaluated once on the whole target, so always.
 // A Map, so that a function named like an Object property, such as __proto__, is not one.
 const skippableArguments: ReadonlyMap<string, (index: number) => boolean> = new Map<
@@ -537,11 +537,11 @@ export function findLinkIdReferences(
   };
 }
 
-// The arguments fhirpath.js 4.10.1 evaluates against each item of the function's target, by
-// function: those typed Expr, and sort's SortArgument (fhirpath.js:79-120,191,695-750). coalesce's
+// The arguments fhirpath.js 6.0.0 evaluates against each item of the function's target, by
+// function: those typed Expr, and sort's SortArgument (fhirpath.js:84-126,206,723-778). coalesce's
 // ExprAtCurrent arguments are evaluated against its target with the enclosing $this. Every other
 // argument, and every operand of an operator, is evaluated against the enclosing $this, or else
-// the input (fhirpath.js:753-754).
+// the input (fhirpath.js:781-782).
 // A Map, so that a function named like an Object property, such as __proto__, is not one.
 const itemArguments: ReadonlyMap<string, (index: number) => boolean> = new Map<
   string,

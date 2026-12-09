@@ -344,7 +344,7 @@ Decisions: S1, S5, S9, S10, S13. Implements core-plan §4.3.
 
 **Core API:** stage B, `referencesAt` and `variablesAt`. Record in plan-amendments.md that it lifts D15 and D18.
 
-**Reproduction harness:** `@aehrc/sdc-populate@4.7.1` is an exact dev dependency of the plugin. It runs headlessly in plain Node ESM: `populateQuestionnaire({ questionnaire, patient, fetchResourceCallback, fetchResourceRequestConfig, timeoutMs })`, asserting on the URLs passed to `fetchResourceCallback`, the OperationOutcome issues, `populatedContext` and the response (`test/reproduction/populate.ts`). The lockfile resolves a single `fhirpath` 4.10.1. `fhirclient`, which populate declares but never imports at run time, is overridden with an empty local stub: the real package pulls in about 500 Expo and React Native packages (AGENTS.md). Reproduced in this slice: this rule's facts, P1's populate facts, and an item-level query variable feeding an initialExpression (used by P5 and P7).
+**Reproduction harness:** `@aehrc/sdc-populate@4.7.1` is an exact dev dependency of the plugin. It runs headlessly in plain Node ESM: `populateQuestionnaire({ questionnaire, patient, fetchResourceCallback, fetchResourceRequestConfig, timeoutMs })`, asserting on the URLs passed to `fetchResourceCallback`, the OperationOutcome issues, `populatedContext` and the response (`test/reproduction/populate.ts`). The plugin's reproduction dependencies resolve `fhirpath` 4.10.1, the version Smart Forms runs; core parses with its own pinned 6.0.0. `fhirclient`, which populate declares but never imports at run time, is overridden with an empty local stub: the real package pulls in about 500 Expo and React Native packages (AGENTS.md). Reproduced in this slice: this rule's facts, P1's populate facts, and an item-level query variable feeding an initialExpression (used by P5 and P7).
 
 **Rule (error).** A complete reference that resolves to the built-in `%questionnaire` or `%qitem` (`resolve(name).origin`), at a non-fragment FHIRPath site that `readBy` returns a component for, when a reader's unsupplied-name facts (`src/facts/names.ts`) list the name. No component supplies either name, and fhirpath.js throws on an undefined environment variable when the reference is evaluated. Every component catches the error, logs it with `console.warn` and keeps the previous result; populate also adds an OperationOutcome warning.
 - A form declaration of the name in scope resolves to the declaration and is `sdc/reserved-name`'s; `%qitem` at a root site resolves to nothing and is `sdc/undefined-variable`'s.
@@ -918,6 +918,7 @@ Triaged on 2026-10-14 ([open-items review](#settled-in-the-open-items-review)). 
 | Embedding limits P3 does not check: substituted values are not URL-encoded, an object or several results give `[object Object]` or only the first, and the order in which embeddings are replaced across queries. | Nothing in v1. |
 | `run.rules` (rule metadata, effective severities, `docsUrl`) and a config-only `run.hostVariables` in the JSON report. SARIF already renders the rule set (#31). | Nothing in v1. |
 | Built-in rules have no `meta.docsUrl`, so their findings, `explain` and SARIF link no documentation. Give each one its page's URL when the documentation site is published (P12 review, decision V). | Nothing in v1. |
+| Core parses with fhirpath.js 6.0.0, but Smart Forms resolves 4.10.1 ([plan amendment](plan-amendments.md#from-the-fhirpathjs-600-upgrade-2026-12-09)). Syntax and functions added since 4.10.1 pass core and fail in Smart Forms: instance selectors (`Coding { code: 'x' }`), `htmlChecks()` / `htmlchecks()`, `lowBoundary()`, `highBoundary()`, and the third argument of `replaceMatches()`. A plugin rule, selected by the fhirpath.js version of the `compat` components? | Nothing in v1. |
 
 ### Settled in the open-items review
 
@@ -1024,7 +1025,7 @@ Cited at template-extract's release commit `0fca4c36` (S11), where these files a
 - `@aehrc/sdc-template-extract@1.0.15`: CJS through `createRequire`, in plain Node and in Vitest; ESM fails on a directory import (`ERR_UNSUPPORTED_DIR_IMPORT`). Verified in the P8 review.
 - `@aehrc/smart-forms-renderer@1.4.0`: needs jsdom, React and CSS handling; store-level use unverified.
 - `@aehrc/questionnaire-test-toolkit`: unpublished; added after the release commit.
-- The aehrc packages require `fhirpath ^4.10.1` (template-extract `^4.3.0`); check the lockfile dedupes to the pinned 4.10.1.
+- The aehrc packages require `fhirpath ^4.10.1` (template-extract `^4.3.0`); check the lockfile dedupes them to one 4.10.1, separate from core's 6.0.0.
 
 ### Corpus at a glance
 

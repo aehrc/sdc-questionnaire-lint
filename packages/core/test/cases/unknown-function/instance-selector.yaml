@@ -1,0 +1,7 @@
+# Calls inside an instance selector are checked like any other.
+items:
+  - linkId: a
+    type: string
+    extensions:
+      - url: calculatedExpression
+        expression: "Coding { code: 'x'.fist() }.code"

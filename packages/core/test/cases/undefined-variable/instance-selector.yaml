@@ -1,0 +1,7 @@
+# A name inside an instance selector must be available like any other.
+items:
+  - linkId: a
+    type: string
+    extensions:
+      - url: calculatedExpression
+        expression: "Coding { system: %nope, code: 'x' }.code"

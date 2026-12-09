@@ -2,7 +2,7 @@
 
 A CLI and library that statically checks the expressions (FHIRPath, x-fhir-query) inside FHIR SDC Questionnaires, with a plugin for Smart Forms compatibility rules.
 
-Stack: TypeScript, Node 22+, tsup, Vitest; fhirpath.js pinned to 4.10.1.
+Stack: TypeScript, Node 22+, tsup, Vitest; fhirpath.js pinned to 6.0.0 in core.
 
 An npm workspace of three packages:
 
@@ -35,7 +35,7 @@ An npm workspace of three packages:
 - `npm run demo -- [config.yaml] [--out <directory>] [--smart-forms] [--format <format>]`: generate a SUSHI project from one lint case config, by default `packages/core/test/cases/demo/invalid-demo.yaml` into the gitignored `demo/<instance>`, then compile and lint it with `example`. `--smart-forms` builds the plugin and lints with it as well. `--format` passes a lint format: `sarif` and `json` save the report as `demo/<instance>/lint.sarif` or `lint-report.json`, and `github` writes its job summary to `demo/<instance>/github-step-summary.md` outside GitHub Actions. `npm run demo:github` and `npm run demo:sarif` run it with those formats. Use it to try a form by hand.
 - `npm run docs:dev`: serve the documentation site, built by VitePress from GLOSSARY.md and `docs/` (without `docs/plans/`); its home page is `docs/index.md`, and links to README.md point at GitHub. `npm run docs:build` builds it into the gitignored `docs/.vitepress/dist/` and fails on a dead link; links to files outside the site point at GitHub. Both build the packages first. Add a new page under `docs/` to the sidebar in [docs/.vitepress/config.ts](docs/.vitepress/config.ts). The rules library (`docs/rules/`) is generated: a page per rule from its `meta.docs`, its lint cases and the example case [docs/.vitepress/rules.ts](docs/.vitepress/rules.ts) names for it, compiled by SUSHI into the lint cases' cache. `.github/workflows/docs.yml` deploys the site to GitHub Pages, at https://aehrc.github.io/sdc-questionnaire-lint/, on every push to main; the site's `base` is `/sdc-questionnaire-lint/`, so `docs:dev` serves it under that path.
 - `npm run format`: apply Prettier. Markdown, `docs/` and test fixtures are deliberately not formatted.
-- Do not run `npm audit fix --force`: it downgrades `fhirpath` below the 4.10.1 pin.
+- Do not run `npm audit fix --force`: it downgrades `fhirpath` below the 6.0.0 pin.
 - `npm run generate:functions --workspace @aehrc/sdc-questionnaire-lint`: regenerate `packages/core/src/analysis/fhirpath-function-catalog.ts`, the FHIRPath function catalogue, from the installed fhirpath.js. Run it after bumping `fhirpath`; never edit the file by hand.
 - `npm run source-map:coverage --workspace @aehrc/sdc-questionnaire-lint -- <IG directory>`: map every expression of an IG's compiled Questionnaires to its FSH and check each result; run SUSHI in the IG first. It exits 1 below 95% mapped or on any failed check. A development script (`packages/core/scripts/source-map-coverage.ts`), bundled by tsup into `node_modules/.cache`; it is not shipped.
 - Dependency versions are saved exactly (`save-exact` in `.npmrc`).

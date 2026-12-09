@@ -1,0 +1,17 @@
+# Functions fhirpath.js 6.0.0 added since 4.10.1 are known, and replaceMatches takes its flags.
+items:
+  - linkId: boundaries
+    type: decimal
+    extensions:
+      - url: calculatedExpression
+        expression: '1.5.lowBoundary(2) | 1.5.highBoundary()'
+  - linkId: html
+    type: boolean
+    extensions:
+      - url: calculatedExpression
+        expression: "'<div>a</div>'.htmlChecks()"
+  - linkId: flags
+    type: string
+    extensions:
+      - url: calculatedExpression
+        expression: "'Hi hi'.replaceMatches('HI', 'x', 'i')"
