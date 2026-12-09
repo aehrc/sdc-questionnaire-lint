@@ -199,6 +199,23 @@ An entry whose `extensionUrl` is `http://hl7.org/fhir/uv/sdc/StructureDefinition
 
 A suppression is **stale** when the run establishes that it hides nothing: its file was deleted, no expression or declared name matches it any more, or its rule checked the expression or declaration and found no problem. It is reported as a `lint/stale-suppression` warning at the config entry. A suppression the run cannot judge, such as one for a file outside a targeted run, is **not assessed** and reported only in the counts; [cli.md](docs/cli.md#stale-suppressions) has the full rules.
 
+## In a browser or an editor
+
+`lintResource` lints a Questionnaire, or a Bundle of them, given as parsed JSON, with a config object instead of a config file. It reads no file and needs no Node API, so a form editor can lint the form it holds, in the browser or on a server:
+
+```js
+import { lintResource } from '@aehrc/sdc-questionnaire-lint';
+import smartForms from '@aehrc/sdc-questionnaire-lint-plugin-smart-forms';
+
+const report = lintResource(questionnaire, {
+  file: 'Questionnaire-intake.json', // the name findings and fingerprints use
+  config: { plugins: [smartForms], hostVariables: ['patient'] },
+});
+for (const finding of report.findings) console.log(finding.ruleId, finding.message);
+```
+
+It returns the same report as `lint`, with the same findings and fingerprints, synchronously, and throws a `LintFailure` for a run that cannot complete. It does not map findings to FSH or apply suppressions. Bundlers that resolve the package's `browser` export condition, such as Vite, webpack and esbuild with `platform: 'browser'`, load an entry that leaves out `lint` and imports no Node module.
+
 ## Development
 
 Requires Node 22.12 or later and npm 11.21.0, the version in `packageManager`. The npm bundled with Node 22 is older and must be upgraded:

@@ -4,14 +4,9 @@
  */
 
 import pkg from '../../package.json' with { type: 'json' };
-import {
-  asLintFailure,
-  LintFailure,
-  type OutputFormat,
-  renderFailureOutput,
-  renderFailureText,
-} from '../failure.js';
+import { asLintFailure, LintFailure, type OutputFormat } from '../failure.js';
 import { type LintRun, lintWithRules } from '../lint.js';
+import { renderFailureOutput, renderFailureText } from '../report/failure-output.js';
 import { formatGithubReport, formatGithubSummary } from '../report/github.js';
 import { formatJsonReport } from '../report/json.js';
 import { formatSarifReport } from '../report/sarif.js';

@@ -6,11 +6,11 @@
 // The GitHub Actions format: one workflow-command annotation per finding, then the complete text
 // log, since GitHub shows only the first few annotations of each kind per step; and the Markdown
 // job summary the CLI appends to $GITHUB_STEP_SUMMARY.
-import { createHash } from 'node:crypto';
 import { displayPointer, findingDetailLines, primaryLocation, resourceLabel } from './locations.js';
 import { compareFindings } from './sort.js';
 import { formatTextFindings, formatTextSummary } from './text.js';
 import type { CompletedReport, FailureRecord, Finding, Severity } from './types.js';
+import { sha256Hex } from '../sha256.js';
 
 type AnnotationCommand = 'error' | 'warning' | 'notice';
 
@@ -68,7 +68,7 @@ function annotation(finding: Finding): string {
 // expression that starts with ::. The token is the text's own hash: it is the same on every run,
 // and the text cannot contain it.
 function withoutCommands(text: string): string {
-  const token = createHash('sha256').update(text).digest('hex');
+  const token = sha256Hex(text);
   return `::stop-commands::${token}\n${text}::${token}::\n`;
 }
 

@@ -12,7 +12,8 @@ import {
   formatGithubSummary,
   markdownCell,
 } from '../../src/report/github.js';
-import { LintFailure, renderFailureOutput } from '../../src/failure.js';
+import { LintFailure } from '../../src/failure.js';
+import { renderFailureOutput } from '../../src/report/failure-output.js';
 import { formatTextFindings, formatTextSummary } from '../../src/report/text.js';
 import type { QuestionnaireFinding, SourceLocation } from '../../src/report/types.js';
 import {

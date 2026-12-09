@@ -22,7 +22,7 @@ A completed report cannot contain `failure`. A failed report cannot contain `run
 | `tool` | `{ "name": "sdc-questionnaire-lint", "version": "…" }` |
 | `plugins` | Array of `{ "name": "…", "version": "…" }`, including built-in `sdc`, sorted by namespace |
 | `compat` | The component versions selected by plugin namespace, which enabled plugin rules run against; `{}` without a compatibility plugin. Their presence does not mean any rule checked them. Each namespace maps components, in the plugin's order, to exact versions, never `latest`; which components are present is checked when compat is resolved. For Smart Forms, `smart-forms` contains `renderer` and `populate`, and `template-extract` when template extraction is selected |
-| `selection` | `full` when using configured/default inputs; `targeted` when CLI paths are supplied |
+| `selection` | `full` when using configured/default inputs; `targeted` when CLI paths are supplied, and always from `lintResource()` |
 | `sushi` | Optional. `{ "version": "…" }`: the version of the `fsh-sushi` package installed for the IG; absent when it is unknown |
 
 `run.tool.name` identifies the linter as `sdc-questionnaire-lint`, whether invoked as `sdc-lint` or through the long executable alias. Versions come from installed packages and the installed compatibility matrix. The examples use illustrative versions. Loading a plugin does not imply that every rule it provides is enabled; `explain` lists effective rule severities.
@@ -43,9 +43,9 @@ SUSHI writes no version into its output, so `run.sushi` records the installed pa
 | `suppressions.applied` | Suppression entries that matched at least one finding before suppression |
 | `suppressions.stale` | Entries established to be unnecessary under the assessment rules in `cli.md` |
 | `suppressions.notAssessed` | Remaining entries, including targets outside a targeted run and rules that could not check a selected target |
-| `config` | Selected config path, or `null` when none was used |
+| `config` | Selected config path, `object` for a config given to `lintResource()`, or `null` when none was used |
 | `fshSources` | Array of available FSH directory paths, sorted and deduplicated; `[]` when none were available or lookup was omitted |
-| `fshSourceLookup` | `enabled`, or `omitted` when config explicitly sets `source.fsh: []` |
+| `fshSourceLookup` | `enabled`, or `omitted` when config explicitly sets `source.fsh: []`, and always from `lintResource()` |
 
 Counts are non-negative integers. In a completed report, `questionnaires` is positive, `files.skipped <= files.read`, and `errors + warnings + info == findings.length`. Suppressed findings are excluded from these three severity counts. Each stale entry contributes one `lint/stale-suppression` warning. The three suppression-entry counts sum to the number of configured entries. Overlapping suppressions can each be applied, but a covered finding is counted only once in `suppressedFindings`.
 
