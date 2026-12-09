@@ -4,13 +4,14 @@
  */
 
 import { type LoadedConfig, loadConfig } from '../config/load.js';
-import { asLintFailure, LintFailure, renderFailureText } from '../failure.js';
+import { asLintFailure, LintFailure } from '../failure.js';
 import {
   type ResolvedRule,
   type RuleSet,
   resolveRuleSet,
   unknownRuleHelp,
 } from '../plugins/rule-set.js';
+import { renderFailureText } from '../report/failure-output.js';
 import { formatCompatLines } from '../report/text.js';
 import { guardStdout } from './output-guard.js';
 import type { CliIo } from './run.js';

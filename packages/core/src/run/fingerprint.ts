@@ -3,11 +3,11 @@
  * (CSIRO) ABN 41 687 119 230. Licensed under the Apache License, Version 2.0.
  */
 
-import { createHash } from 'node:crypto';
 import type { Declaration } from '../analysis/declarations.js';
 import type { ExpressionSite, QuestionnaireDocument } from '../analysis/expression-site.js';
 import type { SuppressionEntry } from '../config/types.js';
 import type { ResourceIdentity } from '../report/types.js';
+import { sha256Hex } from '../sha256.js';
 
 // A site's identity from its own fields, without array indexes above its item where the item has
 // a linkId. Sites that repeat one catalogued location share a base key.
@@ -74,7 +74,7 @@ export function declarationKeys(declarations: readonly Declaration[]): Map<strin
 }
 
 function sha256(identity: unknown[]): string {
-  return createHash('sha256').update(JSON.stringify(identity)).digest('hex');
+  return sha256Hex(JSON.stringify(identity));
 }
 
 // Rule, file, resource, the site key and the text of the reported range; never a line number, an

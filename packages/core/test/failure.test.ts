@@ -7,14 +7,12 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import pkg from '../package.json' with { type: 'json' };
+import { type FailureCode, LintFailure, type LintFailureInit } from '../src/failure.js';
 import {
-  type FailureCode,
-  LintFailure,
-  type LintFailureInit,
   renderFailureJson,
   renderFailureOutput,
   renderFailureText,
-} from '../src/failure.js';
+} from '../src/report/failure-output.js';
 import type { SarifLog } from '../src/report/sarif.js';
 import { expectValidReport, validateReportSchema } from './support/report.js';
 import { expectValidSarif } from './support/sarif.js';

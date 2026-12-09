@@ -20,7 +20,8 @@ import {
 import { docsDir, readJson } from '../support/report.js';
 import { expectValidSarif, validateSarifSchema } from '../support/sarif.js';
 import { cliExamples } from '../support/docs.js';
-import { LintFailure, renderFailureOutput } from '../../src/failure.js';
+import { LintFailure } from '../../src/failure.js';
+import { renderFailureOutput } from '../../src/report/failure-output.js';
 
 // Absolute on every platform, so the expected base URI is too.
 const cwd = path.resolve('/work/ig');
