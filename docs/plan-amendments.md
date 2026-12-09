@@ -176,3 +176,8 @@ Settled before building P12; the reasons are in [smart-forms-rules.md](smart-for
 ## From the npm scope decision (2026-10-21)
 
 - **§2.1, §6, §7.4 package names:** the packages use the `@aehrc` npm scope: `@aehrc/sdc-questionnaire-lint`, `@aehrc/sdc-questionnaire-lint-plugin-smart-forms` and the private `@aehrc/sdc-questionnaire-lint-cases`. This supersedes the package names in the CLI naming decision. The executables, the config filenames and the report's `run.tool.name`, `sdc-questionnaire-lint`, are unchanged.
+
+## From the fhirpath.js 6.0.0 upgrade (2026-12-09)
+
+- **§2.1, §4.1 pinned parser:** core pins fhirpath.js 6.0.0, superseding 4.10.1 in the plan and in the `sdc/unknown-function` catalogue amendment above. The parts of the engine that core's analysis models, the argument types in `engine.invocationTable`, `sort`'s parsing and argument binding, and the focus of other arguments and operands, are unchanged from 4.10.1; the facts in [core-rules.md](core-rules.md#fhirpathjs-600) were re-verified on 6.0.0.
+- **§4.1 catalogue and Smart Forms:** the catalogue now includes `htmlChecks`, `htmlchecks`, `lowBoundary` and `highBoundary`, and the parser accepts instance selectors (`Coding { code: 'x' }`). Smart Forms still resolves fhirpath.js 4.10.1, which has neither, so a form that uses them passes core and fails in Smart Forms. Reporting them belongs to the `smart-forms` plugin; it is an open item.

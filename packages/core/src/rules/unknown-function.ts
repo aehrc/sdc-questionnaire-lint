@@ -41,7 +41,7 @@ export const unknownFunction: LintRule = {
         'Every function call in an expression whose language is text/fhirpath, or in a {{…}} ' +
         'fragment of an x-fhir-query, at a catalogued location or found elsewhere in the ' +
         'Questionnaire, is compared with the functions ' +
-        'fhirpath.js 4.10.1 implements. Calls on %factory and %terminologies are not checked, ' +
+        'fhirpath.js 6.0.0 implements. Calls on %factory and %terminologies are not checked, ' +
         'because fhirpath.js resolves them against their own functions.',
       why:
         'fhirpath.js, the engine Smart Forms runs, fails on a call to a function it does not ' +

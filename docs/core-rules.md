@@ -489,9 +489,9 @@ These follow from the published structure ([FHIRPath N1](https://hl7.org/fhirpat
 - A response item may be absent when unanswered; a reference to it returns an empty collection, not an error.
 - `%qitem` is valid only at item sites. An explicit `%context` is the response root only at root sites.
 
-### fhirpath.js 4.10.1
+### fhirpath.js 6.0.0
 
-These facts were verified by running fhirpath.js on 2026-10-08.
+These facts were verified by running fhirpath.js 4.10.1 on 2026-10-08, and again on 6.0.0 on 2026-12-09 with the same results.
 
 - **Grammar.** The grammar is `externalConstant: '%' ( identifier | STRING )`. `identifier` also accepts `as`, `contains`, `in`, `is`, `asc`, `desc` and `sort`. The pinned parser rejects the backtick spelling of `sort`. The AST is `TermExpression > ExternalConstantTerm > ExternalConstant > Identifier`, except for `%'…'`, which has no `Identifier`.
 - **Spellings and ranges.**

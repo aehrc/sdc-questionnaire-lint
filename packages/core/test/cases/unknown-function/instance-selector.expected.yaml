@@ -1,0 +1,10 @@
+- ruleId: sdc/unknown-function
+  severity: error
+  at: input/fsh/unknown-function-instance-selector.fsh:9:70
+  message: fist() is not a FHIRPath function, so this expression fails when the form runs.
+  help: 'a function with a similar name exists: first()'
+  expression:
+    text: "Coding { code: 'x'.fist() }.code"
+    range:
+      startOffset: 19
+      endOffset: 23
